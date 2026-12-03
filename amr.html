@@ -1,0 +1,1191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Imran | Mathematics Teacher</title>
+<meta name="description" content="Imran - Mathematics Teacher for Class 6 to 10. Learn Mathematics with confidence.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --primary: #123c69;
+    --secondary: #2563eb;
+    --accent: #38bdf8;
+    --dark: #0f172a;
+    --text: #64748b;
+    --light: #f1f7ff;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+body.bn {
+    font-family: 'Hind Siliguri', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* PRELOADER */
+
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--primary);
+    display: grid;
+    place-items: center;
+    transition: opacity .5s, visibility .5s;
+}
+
+#preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    color: white;
+    text-align: center;
+}
+
+.loader-logo {
+    font-size: 45px;
+    font-weight: 800;
+    animation: pulse 1s infinite alternate;
+}
+
+.loader-line {
+    width: 120px;
+    height: 4px;
+    background: rgba(255,255,255,.2);
+    margin: 15px auto;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.loader-line::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    animation: loading 1.2s infinite;
+}
+
+@keyframes loading {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes pulse {
+    to { transform: scale(1.1); }
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 3px 20px rgba(0,0,0,.05);
+}
+
+nav {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lang-btn {
+    background: var(--light);
+    color: var(--primary);
+    border: 1px solid #dbeafe;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 23px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(130deg,#eff6ff,#ffffff,#e0f2fe);
+    padding: 100px 0;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "∑";
+    position: absolute;
+    font-size: 400px;
+    color: rgba(37,99,235,.035);
+    right: 5%;
+    top: -50px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: var(--secondary);
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px,5vw,65px);
+    line-height: 1.2;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--secondary);
+}
+
+.hero-description {
+    color: var(--text);
+    max-width: 550px;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--secondary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(37,99,235,.2);
+}
+
+.btn-outline {
+    border: 1px solid var(--secondary);
+    color: var(--secondary);
+}
+
+.btn-outline:hover {
+    background: var(--secondary);
+    color: white;
+}
+
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-frame {
+    width: 340px;
+    height: 410px;
+    border-radius: 180px 180px 25px 25px;
+    background: linear-gradient(145deg,#123c69,#38bdf8);
+    padding: 10px;
+    box-shadow: 0 25px 60px rgba(18,60,105,.2);
+    animation: float 4s ease-in-out infinite;
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+    background: #e2e8f0;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.math-badge {
+    position: absolute;
+    background: white;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    box-shadow: 0 10px 30px rgba(0,0,0,.1);
+}
+
+.badge-one {
+    top: 35px;
+    left: -25px;
+}
+
+.badge-two {
+    bottom: 45px;
+    right: -20px;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading span {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: var(--primary);
+    font-size: 35px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: var(--text);
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-visual {
+    background: var(--light);
+    border-radius: 20px;
+    min-height: 340px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.about-visual i {
+    font-size: 110px;
+    color: var(--secondary);
+}
+
+.about-content h2 {
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.about-content p {
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.check-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.check-list li {
+    margin: 12px 0;
+    font-weight: 600;
+}
+
+.check-list i {
+    color: var(--secondary);
+    margin-right: 10px;
+}
+
+/* SUBJECTS */
+
+.subjects {
+    background: var(--light);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.card {
+    padding: 30px;
+    border-radius: 16px;
+    background: white;
+    border: 1px solid #e5eaf2;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 20px 40px rgba(37,99,235,.1);
+    border-color: var(--accent);
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: #dbeafe;
+    color: var(--secondary);
+    border-radius: 13px;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--text);
+}
+
+/* CLASS LEVEL */
+
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 15px;
+}
+
+.class-card {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 15px;
+    padding: 25px 10px;
+    text-align: center;
+    transition: .3s;
+}
+
+.class-card:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-7px);
+}
+
+.class-card h3 {
+    font-size: 30px;
+}
+
+.class-card p {
+    font-size: 13px;
+}
+
+/* TEACHING */
+
+.teaching {
+    background: var(--light);
+}
+
+.teaching-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.teaching-card {
+    background: white;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.teaching-card:hover {
+    transform: translateY(-8px);
+}
+
+.teaching-card i {
+    color: var(--secondary);
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.teaching-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.teaching-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: linear-gradient(120deg,#123c69,#2563eb);
+    text-align: center;
+    color: white;
+}
+
+.contact h2 {
+    font-size: clamp(28px,4vw,42px);
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: #dbeafe;
+    margin-bottom: 30px;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.contact .btn {
+    background: white;
+    color: var(--primary);
+}
+
+.contact .btn:hover {
+    background: var(--accent);
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b1d33;
+    padding: 35px 0;
+    color: #cbd5e1;
+    text-align: center;
+}
+
+.socials {
+    margin-bottom: 18px;
+}
+
+.socials a {
+    width: 40px;
+    height: 40px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    margin: 0 5px;
+    transition: .3s;
+}
+
+.socials a:hover {
+    background: var(--secondary);
+    transform: translateY(-4px);
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BACK TO TOP */
+
+#topBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    z-index: 500;
+    font-size: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+#topBtn.show {
+    display: grid;
+    place-items: center;
+}
+
+/* BANGLA FONT */
+
+body.bn .nav-links a,
+body.bn h1,
+body.bn h2,
+body.bn h3,
+body.bn p,
+body.bn .btn,
+body.bn .tag,
+body.bn .card {
+    font-family: 'Hind Siliguri', sans-serif;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .hero-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        margin-top: 35px;
+    }
+
+    .card-grid,
+    .teaching-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .profile-frame {
+        width: 270px;
+        height: 340px;
+    }
+
+    .badge-one { left: -5px; }
+    .badge-two { right: -5px; }
+
+    .card-grid,
+    .teaching-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .class-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+    <div class="loader-content">
+        <div class="loader-logo">IMRAN.</div>
+        <div class="loader-line"></div>
+        <p>Loading Portfolio...</p>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<header>
+<div class="container">
+<nav>
+
+    <a href="#home" class="logo">IMRAN<span>.</span></a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-en="Home" data-bn="হোম">Home</a></li>
+        <li><a href="#about" data-en="About" data-bn="পরিচিতি">About</a></li>
+        <li><a href="#subjects" data-en="Subjects" data-bn="বিষয়সমূহ">Subjects</a></li>
+        <li><a href="#classes" data-en="Classes" data-bn="শ্রেণিসমূহ">Classes</a></li>
+        <li><a href="#teaching" data-en="Teaching" data-bn="শিক্ষাদান">Teaching</a></li>
+        <li><a href="#contact" data-en="Contact" data-bn="যোগাযোগ">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+        <button class="lang-btn" id="langBtn">বাংলা</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+    <div class="hero-content reveal">
+
+        <span class="tag"
+        data-en="MATHEMATICS TEACHER | CLASS 6–10"
+        data-bn="গণিত শিক্ষক | ষষ্ঠ–দশম শ্রেণি">
+        MATHEMATICS TEACHER | CLASS 6–10
+        </span>
+
+        <h1>
+            <span data-en="Hello, I'm" data-bn="আসসালামু আলাইকুম, আমি">Hello, I'm</span>
+            <span> Imran.</span>
+            <br>
+            <span data-en="Mathematics Teacher"
+            data-bn="গণিত শিক্ষক">Mathematics Teacher</span>
+        </h1>
+
+        <p class="hero-description"
+        data-en="Making Mathematics simple, interesting and understandable. Helping students of Class 6–10 build strong concepts and achieve academic success."
+        data-bn="গণিতকে সহজ, আনন্দদায়ক ও বোধগম্য করে তোলাই আমার লক্ষ্য। ষষ্ঠ থেকে দশম শ্রেণির শিক্ষার্থীদের গাণিতিক ধারণা শক্তিশালী করতে এবং ভালো ফলাফল অর্জনে সহায়তা করি।">
+        Making Mathematics simple, interesting and understandable.
+        Helping students of Class 6–10 build strong concepts and achieve academic success.
+        </p>
+
+        <a href="#contact" class="btn btn-primary">
+            <span data-en="Contact Me" data-bn="যোগাযোগ করুন">Contact Me</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+
+        <a href="#about" class="btn btn-outline">
+            <span data-en="Explore More" data-bn="আরও জানুন">Explore More</span>
+        </a>
+
+    </div>
+
+    <div class="hero-image reveal">
+
+        <div class="profile-frame">
+            <!-- Replace imran.jpg with your own photo -->
+            <img src="imran.jpg" alt="Imran Mathematics Teacher"
+            onerror="this.style.display='none'; this.parentElement.style.display='grid'; this.parentElement.style.placeItems='center'; this.parentElement.innerHTML='<i class=&quot;fas fa-user-tie&quot; style=&quot;font-size:100px;color:white&quot;></i>';">
+        </div>
+
+        <div class="math-badge badge-one">π = 3.1416</div>
+        <div class="math-badge badge-two">√ Mathematics</div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container about-grid">
+
+    <div class="about-visual reveal">
+        <i class="fas fa-square-root-variable"></i>
+    </div>
+
+    <div class="about-content reveal">
+
+        <span class="tag" data-en="ABOUT ME" data-bn="আমার পরিচিতি">ABOUT ME</span>
+
+        <h2 data-en="Passionate About Teaching Mathematics"
+        data-bn="গণিত শিক্ষাদানে আমি আন্তরিক">
+        Passionate About Teaching Mathematics
+        </h2>
+
+        <p data-en="I am Imran, a Mathematics Teacher dedicated to helping students understand mathematical concepts clearly."
+        data-bn="আমি ইমরান। একজন গণিত শিক্ষক হিসেবে শিক্ষার্থীদের গণিতের প্রতিটি বিষয় সহজভাবে বোঝাতে এবং তাদের শেখার আগ্রহ তৈরি করতে কাজ করি।">
+        I am Imran, a Mathematics Teacher dedicated to helping students understand mathematical concepts clearly.
+        </p>
+
+        <p data-en="I believe Mathematics is not just about memorizing formulas. It is about understanding logic, developing skills and solving problems with confidence."
+        data-bn="আমি বিশ্বাস করি, গণিত শুধু সূত্র মুখস্থ করার বিষয় নয়। বরং যুক্তি বোঝা, দক্ষতা তৈরি করা এবং আত্মবিশ্বাসের সঙ্গে সমস্যা সমাধান করাই প্রকৃত শিক্ষা।">
+        I believe Mathematics is not just about memorizing formulas.
+        </p>
+
+        <ul class="check-list">
+            <li><i class="fas fa-check-circle"></i>
+                <span data-en="Easy Concept-Based Learning" data-bn="সহজ ও ধারণাভিত্তিক শিক্ষা">Easy Concept-Based Learning</span>
+            </li>
+            <li><i class="fas fa-check-circle"></i>
+                <span data-en="Step-by-Step Problem Solving" data-bn="ধাপে ধাপে অঙ্ক সমাধান">Step-by-Step Problem Solving</span>
+            </li>
+            <li><i class="fas fa-check-circle"></i>
+                <span data-en="Regular Practice & Guidance" data-bn="নিয়মিত অনুশীলন ও দিকনির্দেশনা">Regular Practice & Guidance</span>
+            </li>
+            <li><i class="fas fa-check-circle"></i>
+                <span data-en="Exam Preparation" data-bn="পরীক্ষার প্রস্তুতি">Exam Preparation</span>
+            </li>
+        </ul>
+
+    </div>
+</div>
+</section>
+
+<!-- SUBJECTS -->
+<section class="subjects" id="subjects">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <span data-en="MY EXPERTISE" data-bn="আমার পাঠদানের বিষয়">MY EXPERTISE</span>
+        <h2 data-en="Mathematics Subjects" data-bn="গণিতের বিষয়সমূহ">Mathematics Subjects</h2>
+        <p data-en="Understanding Mathematics through clear explanations and practice."
+        data-bn="সহজ ব্যাখ্যা ও অনুশীলনের মাধ্যমে গণিত শেখা।">
+        Understanding Mathematics through clear explanations and practice.
+        </p>
+    </div>
+
+    <div class="card-grid">
+
+        <div class="card reveal">
+            <div class="card-icon"><i class="fas fa-calculator"></i></div>
+            <h3 data-en="Arithmetic" data-bn="পাটিগণিত">Arithmetic</h3>
+            <p data-en="Numbers, fractions, percentages, ratios and practical calculations."
+            data-bn="সংখ্যা, ভগ্নাংশ, শতকরা, অনুপাত ও ব্যবহারিক গণনা।">Numbers and calculations.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="card-icon"><i class="fas fa-square-root-variable"></i></div>
+            <h3 data-en="Algebra" data-bn="বীজগণিত">Algebra</h3>
+            <p data-en="Expressions, equations, identities and algebraic problem solving."
+            data-bn="রাশি, সমীকরণ, সূত্র ও বীজগাণিতিক সমস্যা সমাধান।">Algebraic learning.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="card-icon"><i class="fas fa-shapes"></i></div>
+            <h3 data-en="Geometry" data-bn="জ্যামিতি">Geometry</h3>
+            <p data-en="Shapes, angles, theorems and geometric constructions."
+            data-bn="আকার, কোণ, উপপাদ্য ও জ্যামিতিক অঙ্কন।">Geometric learning.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+            <h3 data-en="Trigonometry" data-bn="ত্রিকোণমিতি">Trigonometry</h3>
+            <p data-en="Trigonometric ratios, identities and applications."
+            data-bn="ত্রিকোণমিতিক অনুপাত, অভেদ ও প্রয়োগ।">Trigonometry.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="card-icon"><i class="fas fa-chart-pie"></i></div>
+            <h3 data-en="Statistics" data-bn="পরিসংখ্যান">Statistics</h3>
+            <p data-en="Data analysis, graphs, averages and probability."
+            data-bn="উপাত্ত বিশ্লেষণ, লেখচিত্র, গড় ও সম্ভাবনা।">Statistics.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="card-icon"><i class="fas fa-infinity"></i></div>
+            <h3 data-en="Higher Mathematics" data-bn="উচ্চতর গণিত">Higher Mathematics</h3>
+            <p data-en="Advanced mathematical concepts for applicable school levels."
+            data-bn="প্রযোজ্য শ্রেণির উচ্চতর গাণিতিক ধারণা ও সমস্যা সমাধান।">Higher Mathematics.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CLASSES -->
+<section id="classes">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <span data-en="EDUCATION LEVEL" data-bn="শিক্ষার স্তর">EDUCATION LEVEL</span>
+        <h2 data-en="Classes I Teach" data-bn="যেসব শ্রেণিতে পড়াই">Classes I Teach</h2>
+        <p data-en="Mathematics learning for school students."
+        data-bn="স্কুল পর্যায়ের শিক্ষার্থীদের জন্য গণিত শিক্ষা।">
+        Mathematics learning for school students.
+        </p>
+    </div>
+
+    <div class="class-grid">
+
+        <div class="class-card reveal">
+            <h3>06</h3>
+            <p data-en="Class Six" data-bn="ষষ্ঠ শ্রেণি">Class Six</p>
+        </div>
+
+        <div class="class-card reveal">
+            <h3>07</h3>
+            <p data-en="Class Seven" data-bn="সপ্তম শ্রেণি">Class Seven</p>
+        </div>
+
+        <div class="class-card reveal">
+            <h3>08</h3>
+            <p data-en="Class Eight" data-bn="অষ্টম শ্রেণি">Class Eight</p>
+        </div>
+
+        <div class="class-card reveal">
+            <h3>09</h3>
+            <p data-en="Class Nine" data-bn="নবম শ্রেণি">Class Nine</p>
+        </div>
+
+        <div class="class-card reveal">
+            <h3>10</h3>
+            <p data-en="Class Ten" data-bn="দশম শ্রেণি">Class Ten</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- TEACHING -->
+<section class="teaching" id="teaching">
+<div class="container">
+
+    <div class="section-heading reveal">
+        <span data-en="MY TEACHING METHOD" data-bn="আমার শিক্ষাদান পদ্ধতি">MY TEACHING METHOD</span>
+        <h2 data-en="How I Help Students" data-bn="যেভাবে শিক্ষার্থীদের সাহায্য করি">How I Help Students</h2>
+        <p data-en="A learning experience focused on understanding and improvement."
+        data-bn="বোঝা ও দক্ষতা বৃদ্ধির ওপর গুরুত্ব দিয়ে পাঠদান।">
+        A learning experience focused on understanding and improvement.
+        </p>
+    </div>
+
+    <div class="teaching-grid">
+
+        <div class="teaching-card reveal">
+            <i class="fas fa-lightbulb"></i>
+            <h3 data-en="Easy Explanation" data-bn="সহজ ব্যাখ্যা">Easy Explanation</h3>
+            <p data-en="Difficult concepts explained in simple language."
+            data-bn="কঠিন বিষয়গুলো সহজ ভাষায় ব্যাখ্যা করা।">Simple explanations.</p>
+        </div>
+
+        <div class="teaching-card reveal">
+            <i class="fas fa-pen-ruler"></i>
+            <h3 data-en="Regular Practice" data-bn="নিয়মিত অনুশীলন">Regular Practice</h3>
+            <p data-en="Practice questions to improve problem-solving skills."
+            data-bn="সমস্যা সমাধানের দক্ষতা বাড়াতে নিয়মিত অনুশীলন।">Regular exercises.</p>
+        </div>
+
+        <div class="teaching-card reveal">
+            <i class="fas fa-graduation-cap"></i>
+            <h3 data-en="Exam Preparation" data-bn="পরীক্ষার প্রস্তুতি">Exam Preparation</h3>
+            <p data-en="Focused revision and exam-oriented guidance."
+            data-bn="পরীক্ষাভিত্তিক প্রস্তুতি ও প্রয়োজনীয় দিকনির্দেশনা।">Exam guidance.</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container reveal">
+
+    <h2 data-en="Let's Learn Mathematics Together!"
+    data-bn="চলুন, একসঙ্গে গণিত শিখি!">
+    Let's Learn Mathematics Together!
+    </h2>
+
+    <p data-en="For learning information or any mathematics-related queries, feel free to contact me."
+    data-bn="পড়াশোনা সংক্রান্ত তথ্য অথবা গণিত বিষয়ে যেকোনো প্রয়োজনে যোগাযোগ করুন।">
+    For learning information or any mathematics-related queries, feel free to contact me.
+    </p>
+
+    <h3 style="font-size:25px;margin-bottom:25px;">
+        <i class="fas fa-phone"></i> 01790-809249
+    </h3>
+
+    <div class="contact-buttons">
+
+        <a href="tel:+8801790809249" class="btn">
+            <i class="fas fa-phone"></i>
+            <span data-en="Call Now" data-bn="কল করুন">Call Now</span>
+        </a>
+
+        <a href="https://wa.me/8801790809249" target="_blank" rel="noopener noreferrer" class="btn">
+            <i class="fab fa-whatsapp"></i>
+            <span data-en="WhatsApp Me" data-bn="হোয়াটসঅ্যাপ করুন">WhatsApp Me</span>
+        </a>
+
+    </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+
+    <div class="socials">
+        <!-- Add your actual social profile URLs -->
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+
+    <p>
+        © <span id="year"></span> Imran.
+        <span data-en="All Rights Reserved." data-bn="সর্বস্বত্ব সংরক্ষিত।">
+        All Rights Reserved.
+        </span>
+    </p>
+
+    <p style="margin-top:8px;"
+    data-en="Mathematics Teacher | Class 6–10"
+    data-bn="গণিত শিক্ষক | ষষ্ঠ–দশম শ্রেণি">
+    Mathematics Teacher | Class 6–10
+    </p>
+
+</div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="topBtn" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+
+/* PRELOADER */
+
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.getElementById("preloader").classList.add("hide");
+    }, 500);
+});
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+
+    menuBtn.innerHTML = navLinks.classList.contains("active")
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+    });
+});
+
+/* LANGUAGE SWITCHER */
+
+let currentLanguage = "en";
+
+const langBtn = document.getElementById("langBtn");
+
+function changeLanguage() {
+
+    currentLanguage = currentLanguage === "en" ? "bn" : "en";
+
+    document.documentElement.lang = currentLanguage;
+    document.body.classList.toggle("bn", currentLanguage === "bn");
+
+    document.querySelectorAll("[data-en]").forEach(element => {
+
+        element.textContent =
+            element.getAttribute("data-" + currentLanguage);
+
+    });
+
+    langBtn.textContent =
+        currentLanguage === "en" ? "বাংলা" : "English";
+
+    document.title = currentLanguage === "en"
+        ? "Imran | Mathematics Teacher"
+        : "ইমরান | গণিত শিক্ষক";
+}
+
+langBtn.addEventListener("click", changeLanguage);
+
+/* SCROLL REVEAL ANIMATION */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+/* BACK TO TOP */
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 400) {
+        topBtn.classList.add("show");
+    } else {
+        topBtn.classList.remove("show");
+    }
+
+});
+
+topBtn.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+/* CURRENT YEAR */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
